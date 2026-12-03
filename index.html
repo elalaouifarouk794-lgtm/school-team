@@ -1,188 +1,944 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071a14">
-<title>Madrasati Football</title>
-<style>
-:root{--bg:#03101b;--panel:#071e2d;--panel2:#0b2a3e;--green:#35e879;--text:#eaf7ff;--muted:#a6c2d3;--line:#16465b;--red:#ff5577}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#063451 0,transparent 40%),radial-gradient(ellipse at bottom left,#061d31 0,transparent 42%),var(--bg);color:var(--text);font-family:Arial,"Segoe UI",sans-serif;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;font-weight:700;background:var(--green);color:#102016}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.danger{background:#522c2c;color:#ffe4e4}input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#041521;color:var(--text);margin:5px 0 12px}label{font-size:.9rem;color:var(--muted)}.wrap{width:min(1120px,92%);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:var(--green);color:#0c2016;display:grid;place-items:center;font-size:25px}.brand h1{font-size:1.15rem;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:.83rem}.actions{display:flex;gap:8px;flex-wrap:wrap}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:stretch;padding:26px 0 34px}.hero-main,.hero-side,.card{background:linear-gradient(145deg,#092b3b,#061a29);border:1px solid var(--line);border-radius:24px;padding:25px}.eyebrow{color:var(--green);font-weight:800;letter-spacing:.08em;font-size:.8rem}.hero h2{font-size:clamp(2rem,5vw,3.7rem);line-height:1.07;margin:12px 0}.hero p{color:var(--muted);max-width:580px}.score{display:flex;align-items:center;justify-content:space-around;gap:10px;margin:20px 0}.team{text-align:center;flex:1}.crest{width:54px;height:54px;margin:auto auto 8px;border-radius:16px;display:grid;place-items:center;background:var(--panel2);font-size:1.5rem}.score strong{font-size:2.3rem}.vs{color:var(--green);font-weight:900}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:var(--muted);font-size:.8rem}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#061725;border:1px solid var(--line);padding:16px;border-radius:16px}.stat b{display:block;font-size:1.8rem;color:var(--green)}.stat span{color:var(--muted);font-size:.85rem}.section{padding:18px 0 30px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:15px}.section h3{font-size:1.45rem;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:.9rem}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.player-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.player{background:#061a28;border:1px solid var(--line);padding:11px 12px;border-radius:12px;display:flex;justify-content:space-between;gap:8px}.player small{color:var(--muted)}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}table{border-collapse:collapse;width:100%;min-width:460px;background:#061a29}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:.85rem}tr:last-child td{border-bottom:0}.match{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;margin:8px 0;background:#061a28}.match .teams{font-weight:700}.match .date{color:var(--muted);font-size:.85rem}.match .result{font-size:1.2rem;font-weight:900;color:var(--green);white-space:nowrap}.admin{display:none}.admin.show{display:block}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.notice{padding:13px 15px;border-radius:12px;background:#382f17;color:#ffe9a7;border:1px solid #685a2d;font-size:.9rem}.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.85rem}.empty{color:var(--muted);padding:12px}.rtl{direction:rtl;text-align:right}.rtl table th,.rtl table td{text-align:right}.hide{display:none!important}
-/* Transfer-market dashboard inspired by the requested design */
-#transfersSection{position:relative;padding:22px 0 32px}
-.transfer-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px 26px;margin-bottom:18px;border:1px solid #087b70;border-radius:18px;background:linear-gradient(105deg,rgba(2,25,37,.98),rgba(3,48,66,.84)),radial-gradient(circle at 75% 10%,#07516a,transparent 45%);box-shadow:0 12px 30px #0004}
-.transfer-banner h3{font-size:clamp(1.3rem,3vw,2rem);margin:0;color:#e9f8ff}.transfer-banner p{margin:4px 0 0;color:#b6d9e8}.transfer-icon{font-size:2.8rem;color:#35e879;margin-right:12px}.transfer-banner-main{display:flex;align-items:center;gap:12px}.transfer-workspace{display:grid;grid-template-columns:minmax(230px,.9fr) minmax(280px,1fr) minmax(280px,1fr);gap:14px;align-items:stretch}
-.transfer-box{background:linear-gradient(150deg,#062433,#041722);border:1px solid #075b63;border-radius:16px;overflow:hidden;box-shadow:0 8px 22px #0003}.transfer-box-head{padding:14px 16px;background:linear-gradient(90deg,#073d3a,#082a3b);border-bottom:1px solid #145060;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:10px}.transfer-box-body{padding:16px}.transfer-form button{width:100%;margin-top:3px;background:linear-gradient(90deg,#2ad66d,#36ed8a);color:#032318}.transfer-player-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #123a49;background:#061a27}.transfer-player-row:last-child{border-bottom:0}.transfer-player-row .player-icon{color:#62efa1}.transfer-player-row .player-name{flex:1}.team-tag{font-size:.75rem;font-weight:800;padding:3px 8px;border-radius:7px;background:#063f54;color:#75dcff;border:1px solid #0c6a80}.transfer-center{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;text-align:center}.transfer-arrows{font-size:2.6rem;color:#35e879}.transfer-center .notice{background:#062534;color:#a9d9e9;border-color:#145366}.transfer-history-table{width:100%;min-width:560px}.transfer-history-table th{background:#063b3c;color:#79f4ce}.transfer-history-table td{background:#061b29}.rosters-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.roster-a{border-color:#087f61}.roster-b{border-color:#09699a}.roster-a .transfer-box-head{color:#66f3a5}.roster-b .transfer-box-head{color:#65d8ff}.transfer-history-empty{padding:14px;color:var(--muted)}
-@media(max-width:900px){.transfer-workspace{grid-template-columns:1fr 1fr}.transfer-form-box{grid-column:1/-1}.transfer-center{grid-column:1/-1;grid-row:2;flex-direction:row;flex-wrap:wrap}.transfer-center .notice{max-width:320px}.transfer-history-box{grid-column:1/-1}}
-@media(max-width:600px){.transfer-workspace,.rosters-grid{grid-template-columns:1fr}.transfer-form-box,.transfer-history-box{grid-column:auto}.transfer-center{grid-row:auto}.transfer-banner{align-items:flex-start;flex-direction:column}.transfer-banner-main{align-items:flex-start}.transfer-banner .pill{display:none}}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:11px}.stat b{font-size:1.4rem}.hero-main,.hero-side,.card{padding:18px}.formgrid{grid-template-columns:1fr}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madrasati Football</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #071318;
+      --bg-gradient: radial-gradient(circle at top right, #0d2b36, #061015 65%);
+      --card-bg: rgba(14, 30, 38, 0.78);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent: #22e559;
+      --accent-hover: #1bc74b;
+      --accent-soft: rgba(34, 229, 89, 0.14);
+      --text-main: #f3f7f9;
+      --text-muted: #93a8b3;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Cairo', sans-serif;
+      background: var(--bg-gradient);
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Navbar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0 26px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #041409;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: 0 0 20px rgba(34, 229, 89, 0.35);
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      border: none;
+      transition: 0.2s ease;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #031508;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      margin-bottom: 34px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 26px;
+      backdrop-filter: blur(12px);
+    }
+
+    .tag {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 520px;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    /* Featured Match Box */
+    .match-showcase {
+      background: rgba(7, 18, 24, 0.75);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .match-teams {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      text-align: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .team-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .team-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .badge-a {
+      background: rgba(34, 229, 89, 0.18);
+      border: 2px solid var(--accent);
+      color: var(--accent);
+    }
+
+    .badge-b {
+      background: rgba(148, 163, 184, 0.16);
+      border: 2px solid #64748b;
+      color: #e2e8f0;
+    }
+
+    .score-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .score-numbers {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .vs-badge {
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .match-meta {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--card-border);
+      padding-top: 10px;
+    }
+
+    /* Stats Overview */
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: rgba(7, 18, 24, 0.7);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px 12px;
+    }
+
+    .stat-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-title {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .top-scorer-box {
+      background: rgba(34, 229, 89, 0.07);
+      border: 1px solid rgba(34, 229, 89, 0.22);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--card-border);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(34, 229, 89, 0.4);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Players Grid */
+    .teams-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .team-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .player-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .player-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(7, 18, 24, 0.72);
+      border: 1px solid var(--card-border);
+      padding: 11px 14px;
+      border-radius: 12px;
+    }
+
+    .player-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pos-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+    }
+
+    .goals-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: start;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--card-border);
+      font-size: 0.9rem;
+    }
+
+    th {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* History list */
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      background: rgba(7, 18, 24, 0.72);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Admin Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      background: #0b1d26;
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 520px;
+      padding: 24px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: #061218;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .teams-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-<header class="wrap top">
-  <div class="brand"><div class="logo">⚽</div><div><h1>Madrasati Football</h1><p id="tagline">Résultats • Joueurs • Statistiques</p></div></div>
-  <div class="actions"><button class="secondary" id="langBtn" onclick="toggleLang()">العربية / Français</button><button onclick="document.getElementById('adminSection').scrollIntoView({behavior:'smooth'})" id="adminJump">Espace admin</button></div>
-</header>
-<main class="wrap" id="mainContent">
-  <section class="hero">
-    <div class="hero-main">
-      <span class="eyebrow" id="eyebrow">SAISON SCOLAIRE • FOOTBALL</span>
-      <h2 id="heroTitle">Le football, l'esprit d'équipe.</h2>
-      <p id="heroDesc">Suivez les résultats, les performances des joueurs et le classement de Madrasati Football au même endroit.</p>
-      <span class="pill" id="seasonPill">Saison en cours</span>
-      <div class="score">
-        <div class="team"><div class="crest">🟢</div><div id="teamAName">Équipe A</div></div>
-        <div class="vs">VS</div>
-        <div class="team"><div class="crest">⚫</div><div id="teamBName">Équipe B</div></div>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="brand-logo">⚽</div>
+        <div class="brand-text">
+          <h1>Madrasati Football</h1>
+          <p data-i18n="subtitle">Résultats • Joueurs • Statistiques</p>
+        </div>
       </div>
-      <p class="empty" id="latestResult">Aucun résultat officiel pour le moment. Le directeur peut ajouter un match dans l'espace admin.</p>
-    </div>
-    <div class="hero-side">
-      <div class="eyebrow" id="overviewTitle">APERÇU DU CHAMPIONNAT</div>
-      <div class="stats" style="margin-top:18px">
-        <div class="stat"><b id="statMatches">0</b><span id="matchesLabel">Matchs</span></div>
-        <div class="stat"><b id="statGoals">0</b><span id="goalsLabel">Buts</span></div>
-        <div class="stat"><b id="statPlayers">10</b><span id="playersLabel">Joueurs</span></div>
+
+      <div class="nav-actions">
+        <button class="btn-outline" id="langToggle">العربية / Français</button>
+        <button class="btn-primary" id="openAdminBtn" data-i18n="adminBtn">Espace admin</button>
       </div>
-      <div style="margin-top:20px"><span class="pill" id="updateLabel">Mise à jour</span><p id="updateText" style="color:var(--muted)">Les données affichées sont des exemples locaux, à compléter.</p></div>
-    </div>
-  </section>
+    </header>
 
-  <section class="section">
-    <div class="section-head"><div><h3 id="playersTitle">Les joueurs</h3><p id="playersSub">Les deux équipes de l'école</p></div></div>
-    <div class="grid2">
-      <div class="card"><div class="section-head"><h3 id="teamATitle">Équipe A</h3><span class="pill">5 joueurs</span></div><div class="player-list" id="playersA"></div></div>
-      <div class="card"><div class="section-head"><h3 id="teamBTitle">Équipe B</h3><span class="pill">5 joueurs</span></div><div class="player-list" id="playersB"></div></div>
-    </div>
-  </section>
+    <!-- Hero Section -->
+    <section class="hero-grid">
+      <div class="card">
+        <span class="tag" data-i18n="seasonTag">SAISON SCOLAIRE • FOOTBALL</span>
+        <h2 class="hero-title" data-i18n="heroTitle">Le football, l'esprit d'équipe.</h2>
+        <p class="hero-desc" data-i18n="heroDesc">
+          Suivez les résultats, les performances des joueurs et le classement de Madrasati Football au même endroit.
+        </p>
+        <span class="pill" data-i18n="ongoingSeason">Saison en cours</span>
 
-  <section class="section" id="transfersSection">
-    <div class="transfer-banner"><div class="transfer-banner-main"><div class="transfer-icon">⇄</div><div><h3 id="transfersTitle">Marché des transferts</h3><p id="transfersSub">Transférez des joueurs entre Équipe A et Équipe B</p></div></div><span class="pill">⇄ Équipe A ↔ Équipe B</span></div>
-    <div class="transfer-workspace">
-      <div class="transfer-box transfer-form-box"><div class="transfer-box-head"><span id="transferFormTitle">⇄ Transférer un joueur</span></div><div class="transfer-box-body transfer-form">
-        <label for="transferPlayer" id="transferPlayerLabel">Joueur</label><select id="transferPlayer"></select>
-        <label for="transferTeam" id="transferTeamLabel">Nouvelle équipe</label><select id="transferTeam"><option value="B">Équipe B</option><option value="A">Équipe A</option></select>
-        <label for="transferDate" id="transferDateLabel">Date du transfert</label><input id="transferDate" type="date">
-        <button type="button" id="transferBtn" onclick="makeTransfer()">⇄ Confirmer le transfert</button>
-      </div></div>
-      <div class="transfer-box"><div class="transfer-box-head"><span>🛡️ <span id="transferRosterATitle">Équipe A</span></span><span class="pill" id="transferCountA">5 joueurs</span></div><div id="transferRosterA"></div></div>
-      <div class="transfer-box"><div class="transfer-box-head"><span>🛡️ <span id="transferRosterBTitle">Équipe B</span></span><span class="pill" id="transferCountB">5 joueurs</span></div><div id="transferRosterB"></div></div>
-      <div class="transfer-center"><div class="transfer-arrows">⇄</div><div class="notice" id="transferHint">Sélectionnez un joueur et choisissez l'équipe de destination.</div></div>
-      <div class="transfer-box transfer-history-box" style="grid-column:1/-1"><div class="transfer-box-head"><span>◷ <span id="transferHistoryTitle">Historique des transferts</span></span></div><div class="table-wrap" style="border:0;border-radius:0"><table class="transfer-history-table"><thead><tr><th id="transferDateTh">Date</th><th id="transferPlayerTh">Joueur</th><th id="transferOldTh">Ancienne équipe</th><th>→</th><th id="transferNewTh">Nouvelle équipe</th></tr></thead><tbody id="transferHistory"></tbody></table></div></div>
-    </div>
-    <div class="rosters-grid"><div class="transfer-box roster-a"><div class="transfer-box-head">🟢 Effectif actuel — <span id="rosterATitle">Équipe A</span></div><div id="currentRosterA"></div></div><div class="transfer-box roster-b"><div class="transfer-box-head">🔵 Effectif actuel — <span id="rosterBTitle">Équipe B</span></div><div id="currentRosterB"></div></div></div>
-    <div class="rosters-grid"><div class="notice">💡 <strong>Règles des transferts</strong><br>• Seuls les transferts entre Équipe A et Équipe B sont autorisés.<br>• Le joueur change d'équipe et reste dans le site.<br>• Les opérations sont ajoutées à l'historique.</div><div class="notice" style="background:#061e3b;border-color:#125e99;color:#cce9ff">★ <strong>À savoir</strong><br>Les transferts sont gérés par le directeur et enregistrés dans ce navigateur.</div></div>
-  </section>
+        <div class="match-showcase" id="latestMatchCard">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
 
-  <section class="section">
-    <div class="section-head"><div><h3 id="standingsTitle">Classement</h3><p id="standingsSub">Calculé automatiquement depuis les résultats enregistrés</p></div></div>
-    <div class="table-wrap"><table><thead><tr><th id="thTeam">Équipe</th><th id="thPlayed">MJ</th><th id="thWon">V</th><th id="thDraw">N</th><th id="thLost">D</th><th id="thGF">BP</th><th id="thPts">Pts</th></tr></thead><tbody id="standingsBody"></tbody></table></div>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><div><h3 id="matchesTitle">Résultats et calendrier</h3><p id="matchesSub">Les scores ajoutés par le directeur apparaîtront ici</p></div></div>
-    <div id="matchesList"></div>
-    <div class="card" style="margin-top:16px">
-      <div class="section-head"><div><h3 id="simulationTitle">Simulation de match</h3><p id="simulationSub">Résultat fictif, sans modifier les résultats officiels</p></div><button onclick="simulateMatch()" id="simulateBtn">⚽ Simuler un match</button></div>
-      <div id="simulationResult" class="empty">Cliquez sur le bouton pour simuler un match.</div>
-    </div>
-  </section>
-
-  <section class="section" id="adminSection">
-    <div class="section-head"><div><h3 id="adminTitle">Espace directeur</h3><p id="adminSub">Gérer les résultats et le calendrier</p></div><button class="secondary" id="adminToggle" onclick="toggleAdmin()">Ouvrir</button></div>
-    <div class="admin" id="adminPanel">
-      <div class="notice" id="securityNotice">Prototype GitHub Pages : ces modifications sont enregistrées uniquement dans ce navigateur. Ce panneau n'est PAS une authentification sécurisée. Pour publier des comptes et une administration protégés, il faut connecter Supabase (base de données + authentification + règles d'accès).</div>
-      <div class="card" style="margin-top:14px">
-        <h3 id="addMatchTitle">Ajouter un match</h3>
-        <form id="matchForm">
-          <div class="formgrid">
-            <div><label id="dateLabel" for="matchDate">Date</label><input id="matchDate" type="date" required></div>
-            <div><label id="statusLabel" for="matchStatus">Statut</label><select id="matchStatus"><option value="played">Terminé</option><option value="upcoming">À venir</option></select></div>
-            <div><label id="scoreALabel" for="scoreA">Buts équipe A</label><input id="scoreA" type="number" min="0" max="99" value="0" required></div>
-            <div><label id="scoreBLabel" for="scoreB">Buts équipe B</label><input id="scoreB" type="number" min="0" max="99" value="0" required></div>
-            <div><label id="scorerALabel" for="scorerA">Buteurs équipe A</label><input id="scorerA" type="text" placeholder="Ex. Farouk, Ziyad"></div>
-            <div><label id="scorerBLabel" for="scorerB">Buteurs équipe B</label><input id="scorerB" type="text" placeholder="Ex. Anas, Moussaab"></div>
-            <div><label id="assistALabel" for="assistA">Passeurs décisifs équipe A</label><input id="assistA" type="text" placeholder="Ex. Larabase"></div>
-            <div><label id="assistBLabel" for="assistB">Passeurs décisifs équipe B</label><input id="assistB" type="text" placeholder="Ex. Bahja"></div>
-            <div><label id="manOfMatchLabel" for="manOfMatch">Homme du match / أفضل لاعب فالمباراة</label><input id="manOfMatch" type="text" placeholder="Ex. Farouk"></div>
+      <div class="card">
+        <div class="section-label" data-i18n="overviewTitle">APERÇU DU CHAMPIONNAT</div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num" id="statMatches">0</div>
+            <div class="stat-title" data-i18n="matchesPlayed">Matchs joués</div>
           </div>
-          <button type="submit" id="saveMatch">Enregistrer le match</button>
-        </form>
-        <div style="margin-top:14px"><button class="danger" onclick="resetData()" id="resetBtn">Réinitialiser les données locales</button></div>
+          <div class="stat-box">
+            <div class="stat-num" id="statGoals">0</div>
+            <div class="stat-title" data-i18n="totalGoals">Buts</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statPlayers">0</div>
+            <div class="stat-title" data-i18n="totalPlayers">Joueurs</div>
+          </div>
+        </div>
+
+        <div class="top-scorer-box">
+          <div>
+            <div style="font-size:0.75rem; color:var(--text-muted);" data-i18n="topScorerLabel">MEILLEUR BUTEUR</div>
+            <div style="font-weight:700; font-size:1.05rem;" id="topScorerName">-</div>
+          </div>
+          <div class="pill" style="margin:0;" id="topScorerGoals">0 buts</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="playersTab" data-i18n="tabPlayers">Les joueurs</button>
+      <button class="tab-btn" data-tab="matchesTab" data-i18n="tabMatches">Historique des matchs</button>
+      <button class="tab-btn" data-tab="standingsTab" data-i18n="tabStandings">Classement</button>
+    </div>
+
+    <!-- Tab 1: Players -->
+    <section id="playersTab" class="tab-content active">
+      <div class="teams-grid">
+        <div class="card">
+          <div class="team-header">
+            <h3>Équipe A</h3>
+            <span class="pill" style="margin:0;" id="countA">0 joueurs</span>
+          </div>
+          <div class="player-list" id="teamAList"></div>
+        </div>
+
+        <div class="card">
+          <div class="team-header">
+            <h3>Équipe B</h3>
+            <span class="pill" style="margin:0;" id="countB">0 joueurs</span>
+          </div>
+          <div class="player-list" id="teamBList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Match History -->
+    <section id="matchesTab" class="tab-content">
+      <div class="card">
+        <div class="section-label" data-i18n="recentResults">DERNIERS RÉSULTATS</div>
+        <div id="matchHistoryList"></div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Standings -->
+    <section id="standingsTab" class="tab-content">
+      <div class="card" style="overflow-x:auto;">
+        <div class="section-label" data-i18n="standingsTitle">CLASSEMENT DES ÉQUIPES</div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th data-i18n="colTeam">Équipe</th>
+              <th>MJ</th>
+              <th>G</th>
+              <th>N</th>
+              <th>P</th>
+              <th>BP</th>
+              <th>BC</th>
+              <th>PTS</th>
+            </tr>
+          </thead>
+          <tbody id="standingsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Admin Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 data-i18n="adminTitle">Espace Admin</h3>
+        <button class="btn-outline" id="closeAdminBtn">✕</button>
+      </div>
+
+      <!-- Login Box -->
+      <div id="adminLoginView">
+        <div class="form-group">
+          <label data-i18n="passLabel">Mot de passe (défaut: admin123)</label>
+          <input type="password" id="adminPassInput" placeholder="••••••••" />
+        </div>
+        <button class="btn-primary" style="width:100%;" id="loginSubmitBtn" data-i18n="loginBtn">Connexion</button>
+      </div>
+
+      <!-- Admin Controls -->
+      <div id="adminDashboardView" style="display:none;">
+        <h4 style="margin-bottom:10px; color:var(--accent);" data-i18n="addMatchTitle">+ Ajouter un match</h4>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Score Équipe A</label>
+            <input type="number" id="newScoreA" min="0" value="0" />
+          </div>
+          <div class="form-group">
+            <label>Score Équipe B</label>
+            <input type="number" id="newScoreB" min="0" value="0" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="newMatchDate" />
+          </div>
+          <div class="form-group">
+            <label>Terrain</label>
+            <input type="text" id="newMatchVenue" value="Terrain Principal" />
+          </div>
+        </div>
+        <button class="btn-primary" style="width:100%; margin-bottom:20px;" id="addMatchBtn" data-i18n="saveMatchBtn">Enregistrer le match</button>
+
+        <hr style="border-color:var(--card-border); margin-bottom:16px;" />
+
+        <h4 style="margin-bottom:10px; color:var(--accent);" data-i18n="addPlayerTitle">+ Ajouter un joueur</h4>
+        <div class="form-group">
+          <label>Nom du joueur</label>
+          <input type="text" id="newPlayerName" placeholder="Ex: Youssef" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Équipe</label>
+            <select id="newPlayerTeam">
+              <option value="A">Équipe A</option>
+              <option value="B">Équipe B</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Poste</label>
+            <select id="newPlayerPos">
+              <option value="ATT">ATT</option>
+              <option value="MIL">MIL</option>
+              <option value="DEF">DEF</option>
+              <option value="GB">GB</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Buts marqués</label>
+          <input type="number" id="newPlayerGoals" min="0" value="0" />
+        </div>
+        <button class="btn-primary" style="width:100%;" id="addPlayerBtn" data-i18n="savePlayerBtn">Ajouter le joueur</button>
       </div>
     </div>
-  </section>
-</main>
-<footer class="wrap footer"><strong>Madrasati Football</strong> — <span id="footerText">Unis par le sport. Respect, équipe et fair-play.</span></footer>
-<script>
-const defaultTeams = {A:["Farouk","Larabase","Adlouni","Bahmini","Ziyad"],B:["Anas","Moussaab","Bahja","Fadl","Batal"]};
-function loadTeams(){try{const x=JSON.parse(localStorage.getItem("mf_teams"));return x&&x.A&&x.B?x:JSON.parse(JSON.stringify(defaultTeams))}catch(e){return JSON.parse(JSON.stringify(defaultTeams))}}
-let teams=loadTeams();
-function loadTransfers(){try{return JSON.parse(localStorage.getItem("mf_transfers")||"[]")}catch(e){return []}}
-let transfers=loadTransfers();
-const translations = {
- fr:{tagline:"Résultats • Joueurs • Statistiques",eyebrow:"SAISON SCOLAIRE • FOOTBALL",heroTitle:"Le football, l'esprit d'équipe.",heroDesc:"Suivez les résultats, les performances des joueurs et le classement de Madrasati Football au même endroit.",seasonPill:"Saison en cours",overviewTitle:"APERÇU DU CHAMPIONNAT",matchesLabel:"Matchs joués",goalsLabel:"Buts",playersLabel:"Joueurs",updateLabel:"Information",updateText:"Aucun résultat officiel n'est encore enregistré.",playersTitle:"Les joueurs",playersSub:"Les deux équipes de l'école",teamA:"Équipe A",teamB:"Équipe B",standingsTitle:"Classement",standingsSub:"Calculé automatiquement depuis les résultats enregistrés",thTeam:"Équipe",thPlayed:"MJ",thWon:"V",thDraw:"N",thLost:"D",thGF:"BP",thPts:"Pts",matchesTitle:"Résultats et calendrier",matchesSub:"Les scores ajoutés par le directeur apparaîtront ici",adminTitle:"Espace directeur",adminSub:"Gérer les résultats et le calendrier",open:"Ouvrir",close:"Fermer",securityNotice:"Prototype GitHub Pages : ces modifications sont enregistrées uniquement dans ce navigateur. Ce panneau n'est PAS une authentification sécurisée. Pour publier des comptes et une administration protégés, il faut connecter Supabase (base de données + authentification + règles d'accès).",addMatchTitle:"Ajouter un match",dateLabel:"Date",statusLabel:"Statut",played:"Terminé",upcoming:"À venir",scoreALabel:"Buts équipe A",scoreBLabel:"Buts équipe B",scorerALabel:"Buteurs équipe A",scorerBLabel:"Buteurs équipe B",assistALabel:"Passeurs décisifs équipe A",assistBLabel:"Passeurs décisifs équipe B",manOfMatchLabel:"Homme du match",saveMatch:"Enregistrer le match",resetBtn:"Réinitialiser les données locales",transfersTitle:"Marché des transferts",transfersSub:"Transferts entre les deux équipes de l'école",transferFormTitle:"Transférer un joueur",transferPlayerLabel:"Joueur",transferTeamLabel:"Nouvelle équipe",transferDateLabel:"Date du transfert",transferBtn:"Confirmer le transfert",transferHistoryTitle:"Historique des transferts",transferRosterATitle:"Équipe A",transferRosterBTitle:"Équipe B",transferHint:"Sélectionnez un joueur et choisissez l'équipe de destination.",transferDateTh:"Date",transferPlayerTh:"Joueur",transferOldTh:"Ancienne équipe",transferNewTh:"Nouvelle équipe",noTransfers:"Aucun transfert pour le moment.",empty:"Aucun match pour le moment.",playedText:"Terminé",upcomingText:"À venir",latestNone:"Aucun résultat officiel pour le moment. Le directeur peut ajouter un match dans l'espace admin.",simulationTitle:"Simulation de match",simulationSub:"Résultat fictif, sans modifier les résultats officiels",simulateBtn:"⚽ Simuler un match",simulationPrompt:"Cliquez sur le bouton pour simuler un match.",simulationTag:"SIMULATION • RÉSULTAT FICTIF",possession:"Possession",shots:"Tirs",onTarget:"Tirs cadrés",deleteMatch:"Supprimer",deleteConfirm:"Supprimer ce match ?",footerText:"Unis par le sport. Respect, équipe et fair-play.",confirmReset:"Effacer tous les résultats enregistrés dans ce navigateur ?",teamALong:"Équipe A",teamBLong:"Équipe B",points:"points",goalsFor:"Buts marqués"},
- ar:{tagline:"النتائج • اللاعبون • الإحصائيات",eyebrow:"الموسم الدراسي • كرة القدم",heroTitle:"كرة القدم، روح الفريق.",heroDesc:"تابع نتائج المباريات وأداء اللاعبين وترتيب Madrasati Football في مكان واحد.",seasonPill:"الموسم الحالي",overviewTitle:"ملخص البطولة",matchesLabel:"المباريات",goalsLabel:"الأهداف",playersLabel:"اللاعبون",updateLabel:"معلومة",updateText:"لم يتم تسجيل أي نتيجة رسمية بعد.",playersTitle:"اللاعبون",playersSub:"الفريقان ديال المدرسة",teamA:"الفريق A",teamB:"الفريق B",standingsTitle:"الترتيب",standingsSub:"كيتم حساب الترتيب تلقائياً حسب النتائج المسجلة",thTeam:"الفريق",thPlayed:"لعب",thWon:"فاز",thDraw:"تعادل",thLost:"خسر",thGF:"له",thPts:"النقاط",matchesTitle:"النتائج والبرنامج",matchesSub:"النتائج اللي غادي يزيد المدير غادي تبان هنا",adminTitle:"لوحة المدير",adminSub:"تسيير النتائج ومواعيد المباريات",open:"فتح",close:"إغلاق",securityNotice:"نسخة تجريبية على GitHub Pages: التغييرات كتتحفظ غير فهاد المتصفح. هادي ماشي حماية آمنة لتسجيل الدخول. باش تكون الحسابات ولوحة المدير محمية خاص ربط Supabase (قاعدة بيانات + تسجيل دخول + صلاحيات).",addMatchTitle:"إضافة مباراة",dateLabel:"التاريخ",statusLabel:"الحالة",played:"انتهت",upcoming:"قادمة",scoreALabel:"أهداف الفريق A",scoreBLabel:"أهداف الفريق B",scorerALabel:"مسجلو أهداف الفريق A",scorerBLabel:"مسجلو أهداف الفريق B",assistALabel:"صنّاع أهداف الفريق A",assistBLabel:"صنّاع أهداف الفريق B",manOfMatchLabel:"أفضل لاعب فالمباراة",saveMatch:"حفظ المباراة",resetBtn:"مسح البيانات المحلية",transfersTitle:"سوق الانتقالات",transfersSub:"انتقالات بين الفريق A والفريق B فقط",transferFormTitle:"نقل لاعب",transferPlayerLabel:"اللاعب",transferTeamLabel:"الفريق الجديد",transferDateLabel:"تاريخ الانتقال",transferBtn:"تأكيد الانتقال",transferHistoryTitle:"سجل الانتقالات",transferRosterATitle:"الفريق A",transferRosterBTitle:"الفريق B",transferHint:"اختار اللاعب والفريق اللي غادي يمشي ليه.",transferDateTh:"التاريخ",transferPlayerTh:"اللاعب",transferOldTh:"الفريق السابق",transferNewTh:"الفريق الجديد",noTransfers:"ما كاين حتى انتقال دابا.",empty:"ما كايناش مباريات دابا.",playedText:"انتهت",upcomingText:"قادمة",latestNone:"ما تسجلات حتى نتيجة رسمية. المدير يقدر يزيد مباراة من لوحة المدير.",simulationTitle:"محاكاة مباراة",simulationSub:"نتيجة افتراضية لا تغيّر النتائج الرسمية",simulateBtn:"⚽ حاكي مباراة",simulationPrompt:"اضغط على الزر لمحاكاة مباراة.",simulationTag:"محاكاة • نتيجة افتراضية",possession:"الاستحواذ",shots:"التسديدات",onTarget:"التسديدات المؤطرة",deleteMatch:"مسح",deleteConfirm:"واش متأكد بغيتي تمسح هاد المباراة؟",footerText:"متحدون بالرياضة. الاحترام، الفريق والروح الرياضية.",confirmReset:"واش متأكد بغيتي تمسح النتائج من هاد المتصفح؟",teamALong:"الفريق A",teamBLong:"الفريق B",points:"نقطة",goalsFor:"الأهداف المسجلة"}
-};
-let lang="fr", adminOpen=false;
-document.getElementById("transferDate").value=new Date().toISOString().slice(0,10);
-function loadMatches(){try{return JSON.parse(localStorage.getItem("mf_matches")||"[]")}catch(e){return []}}
-let matches=loadMatches();
-function save(){localStorage.setItem("mf_matches",JSON.stringify(matches));render()}
-function t(k){return translations[lang][k]||k}
-function toggleLang(){lang=lang==="fr"?"ar":"fr";document.documentElement.lang=lang==="ar"?"ar":"fr";document.body.classList.toggle("rtl",lang==="ar");render()}
-function toggleAdmin(){adminOpen=!adminOpen;document.getElementById("adminPanel").classList.toggle("show",adminOpen);document.getElementById("adminToggle").textContent=adminOpen?t("close"):t("open")}
-function render(){
- const map={tagline:"tagline",eyebrow:"eyebrow",heroTitle:"heroTitle",heroDesc:"heroDesc",seasonPill:"seasonPill",overviewTitle:"overviewTitle",matchesLabel:"matchesLabel",goalsLabel:"goalsLabel",playersLabel:"playersLabel",updateLabel:"updateLabel",playersTitle:"playersTitle",playersSub:"playersSub",standingsTitle:"standingsTitle",standingsSub:"standingsSub",thTeam:"thTeam",thPlayed:"thPlayed",thWon:"thWon",thDraw:"thDraw",thLost:"thLost",thGF:"thGF",thPts:"thPts",matchesTitle:"matchesTitle",matchesSub:"matchesSub",adminTitle:"adminTitle",adminSub:"adminSub",simulationTitle:"simulationTitle",simulationSub:"simulationSub",simulateBtn:"simulateBtn",securityNotice:"securityNotice",addMatchTitle:"addMatchTitle",dateLabel:"dateLabel",statusLabel:"statusLabel",scoreALabel:"scoreALabel",scoreBLabel:"scoreBLabel",scorerALabel:"scorerALabel",scorerBLabel:"scorerBLabel",assistALabel:"assistALabel",assistBLabel:"assistBLabel",saveMatch:"saveMatch",resetBtn:"resetBtn",transfersTitle:"transfersTitle",transfersSub:"transfersSub",transferFormTitle:"transferFormTitle",transferPlayerLabel:"transferPlayerLabel",transferTeamLabel:"transferTeamLabel",transferDateLabel:"transferDateLabel",transferBtn:"transferBtn",transferHistoryTitle:"transferHistoryTitle",transferRosterATitle:"transferRosterATitle",transferRosterBTitle:"transferRosterBTitle",transferHint:"transferHint",transferDateTh:"transferDateTh",transferPlayerTh:"transferPlayerTh",transferOldTh:"transferOldTh",transferNewTh:"transferNewTh",footerText:"footerText"};
- Object.keys(map).forEach(id=>{let el=document.getElementById(id);if(el)el.textContent=t(map[id])});
- document.getElementById("transferRosterATitle").textContent=t("transferRosterATitle");document.getElementById("transferRosterBTitle").textContent=t("transferRosterBTitle");document.getElementById("rosterATitle").textContent=t("teamA");document.getElementById("rosterBTitle").textContent=t("teamB");document.getElementById("teamAName").textContent=t("teamA");document.getElementById("teamBName").textContent=t("teamB");document.getElementById("teamATitle").textContent=t("teamA");document.getElementById("teamBTitle").textContent=t("teamB");
- document.getElementById("adminToggle").textContent=adminOpen?t("close"):t("open");
- document.querySelector('#matchStatus option[value="played"]').textContent=t("played");document.querySelector('#matchStatus option[value="upcoming"]').textContent=t("upcoming");
- document.getElementById("playersA").innerHTML=teams.A.map((p,i)=>`<div class="player"><span>${i+1}. ${p}</span><small>A</small></div>`).join("");
- document.getElementById("playersB").innerHTML=teams.B.map((p,i)=>`<div class="player"><span>${i+1}. ${p}</span><small>B</small></div>`).join("");
- const sel=document.getElementById("transferPlayer");
- const current=sel.value;
- sel.innerHTML=[...teams.A.map(p=>({p,team:"A"})),...teams.B.map(p=>({p,team:"B"}))].map(x=>`<option value="${escapeHtml(x.p)}" data-team="${x.team}">${escapeHtml(x.p)} — ${x.team==="A"?t("teamA"):t("teamB")}</option>`).join("");
- if(current && [...sel.options].some(o=>o.value===current))sel.value=current;
- document.getElementById("transferTeam").options[0].text=t("teamB");document.getElementById("transferTeam").options[1].text=t("teamA");
- const rosterRows=(team,cls)=>team.map((p,i)=>`<div class="transfer-player-row"><span class="player-icon">♟</span><span class="player-name">${i+1}. ${escapeHtml(p)}</span><span class="team-tag">${cls}</span></div>`).join("")||`<div class="transfer-history-empty">—</div>`;
- document.getElementById("transferRosterA").innerHTML=rosterRows(teams.A,"A");document.getElementById("transferRosterB").innerHTML=rosterRows(teams.B,"B");
- document.getElementById("currentRosterA").innerHTML=rosterRows(teams.A,"A");document.getElementById("currentRosterB").innerHTML=rosterRows(teams.B,"B");
- document.getElementById("transferCountA").textContent=teams.A.length+(lang==="ar"?" لاعبين":" joueurs");document.getElementById("transferCountB").textContent=teams.B.length+(lang==="ar"?" لاعبين":" joueurs");
- document.getElementById("transferHistory").innerHTML=transfers.length?transfers.slice().reverse().map(x=>`<tr><td>${escapeHtml(x.date)}</td><td>♟ ${escapeHtml(x.player)}</td><td><span class="team-tag">${escapeHtml(x.from)}</span></td><td>→</td><td><span class="team-tag">${escapeHtml(x.to)}</span></td></tr>`).join(""):`<tr><td colspan="5" class="transfer-history-empty">${t("noTransfers")}</td></tr>`;
- const played=matches.filter(m=>m.status==="played");let goals=played.reduce((s,m)=>s+m.a+m.b,0);
- document.getElementById("statMatches").textContent=played.length;document.getElementById("statGoals").textContent=goals;document.getElementById("statPlayers").textContent=10;
- document.getElementById("updateText").textContent=played.length?`${played.length} ${t("matchesLabel")} • ${goals} ${t("goalsLabel")}`:t("updateText");
- const table={A:{name:t("teamA"),p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0},B:{name:t("teamB"),p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}};
- played.forEach(m=>{let a=table.A,b=table.B;a.p++;b.p++;a.gf+=m.a;a.ga+=m.b;b.gf+=m.b;b.ga+=m.a;if(m.a>m.b){a.w++;b.l++;a.pts+=3}else if(m.a<m.b){b.w++;a.l++;b.pts+=3}else{a.d++;b.d++;a.pts++;b.pts++}});
- let rows=Object.values(table).sort((a,b)=>b.pts-a.pts||((b.gf-b.ga)-(a.gf-a.ga)));
- document.getElementById("standingsBody").innerHTML=rows.map(r=>`<tr><td><strong>${r.name}</strong></td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf}</td><td><strong>${r.pts}</strong></td></tr>`).join("");
- const sorted=[...matches].sort((a,b)=>a.date.localeCompare(b.date));
- document.getElementById("matchesList").innerHTML=sorted.length?sorted.map(m=>{const idx=matches.indexOf(m);return `<div class="match"><div><div class="teams">${t("teamA")} <span style="color:var(--muted)">vs</span> ${t("teamB")}</div><div class="date">${m.date} • ${m.status==="played"?t("playedText"):t("upcomingText")}</div>${(m.scorerA||m.scorerB||m.assistA||m.assistB||m.manOfMatch)?`<div class="date" style="margin-top:8px">⚽ ${t("scorerALabel")}: ${escapeHtml(m.scorerA||"—")}<br>⚽ ${t("scorerBLabel")}: ${escapeHtml(m.scorerB||"—")}<br>🎯 ${t("assistALabel")}: ${escapeHtml(m.assistA||"—")}<br>🎯 ${t("assistBLabel")}: ${escapeHtml(m.assistB||"—")}<br>🏆 ${t("manOfMatchLabel")}: ${escapeHtml(m.manOfMatch||"—")}</div>`:""}</div><div style="display:flex;align-items:center;gap:12px"><div class="result">${m.status==="played"?m.a+" - "+m.b:"—"}</div><button class="danger" style="padding:7px 10px" onclick="deleteMatch(${idx})">${t("deleteMatch")}</button></div></div>`}).join(""):`<div class="card empty">${t("empty")}</div>`;
- document.getElementById("simulationResult").innerHTML=document.getElementById("simulationResult").dataset.html||t("simulationPrompt");
- const latest=played.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];
- document.getElementById("latestResult").textContent=latest?`${t("teamA")} ${latest.a} – ${latest.b} ${t("teamB")} • ${latest.date}`:t("latestNone");
-}
-function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","\'":"&#39;"}[ch]));}
-document.getElementById("matchForm").addEventListener("submit",function(e){e.preventDefault();const date=document.getElementById("matchDate").value;const status=document.getElementById("matchStatus").value;const a=Number(document.getElementById("scoreA").value),b=Number(document.getElementById("scoreB").value);if(!date||a<0||b<0)return;matches.push({date,status,a,b,scorerA:document.getElementById("scorerA").value.trim(),scorerB:document.getElementById("scorerB").value.trim(),assistA:document.getElementById("assistA").value.trim(),assistB:document.getElementById("assistB").value.trim(),manOfMatch:document.getElementById("manOfMatch").value.trim()});save();this.reset();document.getElementById("scoreA").value=0;document.getElementById("scoreB").value=0;});
-function makeTransfer(){
- const sel=document.getElementById("transferPlayer"), player=sel.value, from=sel.options[sel.selectedIndex]?.dataset.team, to=document.getElementById("transferTeam").value, date=document.getElementById("transferDate").value||new Date().toISOString().slice(0,10);
- if(!player||!from||from===to){alert(lang==="ar"?"اختار لاعباً والفريق الآخر ديالو.":"Choisissez un joueur et l'autre équipe.");return}
- teams[from]=teams[from].filter(p=>p!==player);teams[to].push(player);transfers.push({player,from:from==="A"?t("teamA"):t("teamB"),to:to==="A"?t("teamA"):t("teamB"),date});
- localStorage.setItem("mf_teams",JSON.stringify(teams));localStorage.setItem("mf_transfers",JSON.stringify(transfers));render();document.getElementById("transferDate").value=new Date().toISOString().slice(0,10);
-}
-function resetData(){if(confirm(t("confirmReset"))){matches=[];save()}}
-function deleteMatch(index){if(index>=0&&index<matches.length&&confirm(t("deleteConfirm"))){matches.splice(index,1);save()}}
-function simulateMatch(){
- const a=Math.floor(Math.random()*5), b=Math.floor(Math.random()*5);
- const possA=45+Math.floor(Math.random()*21), possB=100-possA;
- const shotsA=4+Math.floor(Math.random()*13), shotsB=4+Math.floor(Math.random()*13);
- const onA=Math.floor(Math.random()*(shotsA+1)), onB=Math.floor(Math.random()*(shotsB+1));
- const out=document.getElementById("simulationResult");
- out.dataset.html=`<div class="pill" style="color:var(--green)">${t("simulationTag")}</div><div class="score"><div class="team"><div class="crest">🟢</div><strong>${t("teamA")}</strong></div><strong>${a} - ${b}</strong><div class="team"><div class="crest">⚫</div><strong>${t("teamB")}</strong></div></div><div class="stats"><div class="stat"><b>${possA}% / ${possB}%</b><span>${t("possession")}</span></div><div class="stat"><b>${shotsA} / ${shotsB}</b><span>${t("shots")}</span></div><div class="stat"><b>${onA} / ${onB}</b><span>${t("onTarget")}</span></div></div><p class="empty">${lang==="ar"?"هاد النتيجة افتراضية وما تزادتش للنتائج الرسمية.":"Ce résultat est fictif et n'a pas été ajouté aux résultats officiels."}</p>`;
- out.innerHTML=out.dataset.html;
-}
-render();
-</script>
+  </div>
+
+  <script>
+    const defaultData = {
+      matches: [
+        { id: 1, scoreA: 2, scoreB: 1, date: "2026-11-19", venue: "Terrain Lycée" },
+        { id: 2, scoreA: 3, scoreB: 3, date: "2026-11-12", venue: "Terrain Lycée" },
+        { id: 3, scoreA: 4, scoreB: 2, date: "2026-11-05", venue: "Terrain Central" },
+        { id: 4, scoreA: 3, scoreB: 5, date: "2026-10-29", venue: "Terrain Lycée" }
+      ],
+      players: [
+        { id: 1, name: "Farouk", team: "A", pos: "ATT", goals: 5 },
+        { id: 2, name: "Larabase", team: "A", pos: "MIL", goals: 3 },
+        { id: 3, name: "Yassine", team: "A", pos: "DEF", goals: 2 },
+        { id: 4, name: "Mehdi", team: "A", pos: "MIL", goals: 1 },
+        { id: 5, name: "Hamza", team: "A", pos: "GB", goals: 0 },
+        { id: 6, name: "Anas", team: "B", pos: "ATT", goals: 4 },
+        { id: 7, name: "Moussaab", team: "B", pos: "MIL", goals: 3 },
+        { id: 8, name: "Zakaria", team: "B", pos: "ATT", goals: 2 },
+        { id: 9, name: "Walid", team: "B", pos: "DEF", goals: 1 },
+        { id: 10, name: "Oussama", team: "B", pos: "GB", goals: 0 }
+      ]
+    };
+
+    const translations = {
+      fr: {
+        subtitle: "Résultats • Joueurs • Statistiques",
+        adminBtn: "Espace admin",
+        seasonTag: "SAISON SCOLAIRE • FOOTBALL",
+        heroTitle: "Le football, l'esprit d'équipe.",
+        heroDesc: "Suivez les résultats, les performances des joueurs et le classement de Madrasati Football au même endroit.",
+        ongoingSeason: "Saison en cours",
+        overviewTitle: "APERÇU DU CHAMPIONNAT",
+        matchesPlayed: "Matchs joués",
+        totalGoals: "Buts",
+        totalPlayers: "Joueurs",
+        topScorerLabel: "MEILLEUR BUTEUR",
+        tabPlayers: "Les joueurs",
+        tabMatches: "Historique des matchs",
+        tabStandings: "Classement",
+        recentResults: "DERNIERS RÉSULTATS",
+        standingsTitle: "CLASSEMENT DES ÉQUIPES",
+        colTeam: "Équipe",
+        adminTitle: "Espace Admin",
+        passLabel: "Mot de passe (défaut: admin123)",
+        loginBtn: "Connexion",
+        addMatchTitle: "+ Ajouter un match",
+        saveMatchBtn: "Enregistrer le match",
+        addPlayerTitle: "+ Ajouter un joueur",
+        savePlayerBtn: "Ajouter le joueur"
+      },
+      ar: {
+        subtitle: "النتائج • اللاعبون • الإحصائيات",
+        adminBtn: "فضاء الإدارة",
+        seasonTag: "الموسم الدراسي • كرة القدم",
+        heroTitle: "كرة القدم، روح الفريق الواحد.",
+        heroDesc: "تابع نتائج المباريات، أداء اللاعبين، وترتيب فرق مدرستي لكرة القدم في مكان واحد.",
+        ongoingSeason: "الموسم الجاري",
+        overviewTitle: "نظرة عامة على البطولة",
+        matchesPlayed: "مباريات ملعوبة",
+        totalGoals: "الأهداف",
+        totalPlayers: "اللاعبون",
+        topScorerLabel: "هداف البطولة",
+        tabPlayers: "اللاعبون",
+        tabMatches: "سجل المباريات",
+        tabStandings: "الترتيب",
+        recentResults: "آخر النتائج",
+        standingsTitle: "ترتيب الفرق",
+        colTeam: "الفريق",
+        adminTitle: "فضاء الإدارة",
+        passLabel: "كلمة المرور (الافتراضية: admin123)",
+        loginBtn: "دخول",
+        addMatchTitle: "+ إضافة مباراة",
+        saveMatchBtn: "حفظ المباراة",
+        addPlayerTitle: "+ إضافة لاعب",
+        savePlayerBtn: "حفظ اللاعب"
+      }
+    };
+
+    let currentLang = "fr";
+    let state = JSON.parse(localStorage.getItem("madrasatiData")) || defaultData;
+
+    function saveState() {
+      localStorage.setItem("madrasatiData", JSON.stringify(state));
+    }
+
+    function renderAll() {
+      // Stats
+      const totalMatches = state.matches.length;
+      const totalGoals = state.matches.reduce((sum, m) => sum + Number(m.scoreA) + Number(m.scoreB), 0);
+      const totalPlayers = state.players.length;
+
+      document.getElementById("statMatches").textContent = totalMatches;
+      document.getElementById("statGoals").textContent = totalGoals;
+      document.getElementById("statPlayers").textContent = totalPlayers;
+
+      // Top Scorer
+      const sortedScorers = [...state.players].sort((a, b) => b.goals - a.goals);
+      if (sortedScorers.length > 0) {
+        document.getElementById("topScorerName").textContent = `${sortedScorers[0].name} (Équipe ${sortedScorers[0].team})`;
+        document.getElementById("topScorerGoals").textContent = `${sortedScorers[0].goals} ${currentLang === 'fr' ? 'buts' : 'أهداف'}`;
+      }
+
+      // Latest Match
+      const latest = state.matches[0];
+      if (latest) {
+        document.getElementById("latestMatchCard").innerHTML = `
+          <div class="match-teams">
+            <div class="team-box">
+              <div class="team-badge badge-a">A</div>
+              <strong>Équipe A</strong>
+            </div>
+            <div class="score-box">
+              <div class="score-numbers">${latest.scoreA} - ${latest.scoreB}</div>
+              <span class="vs-badge">Score Final</span>
+            </div>
+            <div class="team-box">
+              <div class="team-badge badge-b">B</div>
+              <strong>Équipe B</strong>
+            </div>
+          </div>
+          <div class="match-meta">📅 ${latest.date} • 📍 ${latest.venue}</div>
+        `;
+      }
+
+      // Players
+      const teamA = state.players.filter(p => p.team === "A");
+      const teamB = state.players.filter(p => p.team === "B");
+
+      document.getElementById("countA").textContent = `${teamA.length} ${currentLang === 'fr' ? 'joueurs' : 'لاعبين'}`;
+      document.getElementById("countB").textContent = `${teamB.length} ${currentLang === 'fr' ? 'joueurs' : 'لاعبين'}`;
+
+      document.getElementById("teamAList").innerHTML = teamA.map((p, idx) => `
+        <div class="player-row">
+          <div class="player-info">
+            <span style="color:var(--text-muted); font-weight:700;">${idx + 1}.</span>
+            <strong>${p.name}</strong>
+            <span class="pos-tag">${p.pos}</span>
+          </div>
+          <span class="goals-badge">⚽ ${p.goals}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("teamBList").innerHTML = teamB.map((p, idx) => `
+        <div class="player-row">
+          <div class="player-info">
+            <span style="color:var(--text-muted); font-weight:700;">${idx + 1}.</span>
+            <strong>${p.name}</strong>
+            <span class="pos-tag">${p.pos}</span>
+          </div>
+          <span class="goals-badge">⚽ ${p.goals}</span>
+        </div>
+      `).join("");
+
+      // Match History
+      document.getElementById("matchHistoryList").innerHTML = state.matches.map(m => `
+        <div class="history-item">
+          <div><strong>Équipe A</strong> <span style="color:var(--accent); font-weight:800; margin:0 8px;">${m.scoreA} - ${m.scoreB}</span> <strong>Équipe B</strong></div>
+          <div style="font-size:0.82rem; color:var(--text-muted);">${m.date} • ${m.venue}</div>
+        </div>
+      `).join("");
+
+      // Standings Calculation
+      const stats = {
+        A: { name: "Équipe A", mj: 0, g: 0, n: 0, p: 0, bp: 0, bc: 0, pts: 0 },
+        B: { name: "Équipe B", mj: 0, g: 0, n: 0, p: 0, bp: 0, bc: 0, pts: 0 }
+      };
+
+      state.matches.forEach(m => {
+        const a = Number(m.scoreA), b = Number(m.scoreB);
+        stats.A.mj++; stats.B.mj++;
+        stats.A.bp += a; stats.A.bc += b;
+        stats.B.bp += b; stats.B.bc += a;
+        if (a > b) { stats.A.g++; stats.A.pts += 3; stats.B.p++; }
+        else if (b > a) { stats.B.g++; stats.B.pts += 3; stats.A.p++; }
+        else { stats.A.n++; stats.B.n++; stats.A.pts += 1; stats.B.pts += 1; }
+      });
+
+      const tableRows = [stats.A, stats.B].sort((x, y) => y.pts - x.pts || (y.bp - y.bc) - (x.bp - x.bc));
+      document.getElementById("standingsBody").innerHTML = tableRows.map((t, i) => `
+        <tr>
+          <td><strong>${i + 1}</strong></td>
+          <td><strong>${t.name}</strong></td>
+          <td>${t.mj}</td>
+          <td>${t.g}</td>
+          <td>${t.n}</td>
+          <td>${t.p}</td>
+          <td>${t.bp}</td>
+          <td>${t.bc}</td>
+          <td style="color:var(--accent); font-weight:800;">${t.pts}</td>
+        </tr>
+      `).join("");
+    }
+
+    // Language Switcher
+    document.getElementById("langToggle").addEventListener("click", () => {
+      currentLang = currentLang === "fr" ? "ar" : "fr";
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[currentLang][key]) {
+          el.textContent = translations[currentLang][key];
+        }
+      });
+      renderAll();
+    });
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.getAttribute("data-tab")).classList.add("active");
+      });
+    });
+
+    // Admin Modal
+    const adminModal = document.getElementById("adminModal");
+    document.getElementById("openAdminBtn").addEventListener("click", () => adminModal.classList.add("open"));
+    document.getElementById("closeAdminBtn").addEventListener("click", () => adminModal.classList.remove("open"));
+
+    document.getElementById("loginSubmitBtn").addEventListener("click", () => {
+      const pass = document.getElementById("adminPassInput").value;
+      if (pass === "admin123") {
+        document.getElementById("adminLoginView").style.display = "none";
+        document.getElementById("adminDashboardView").style.display = "block";
+      } else {
+        alert("Mot de passe incorrect !");
+      }
+    });
+
+    document.getElementById("addMatchBtn").addEventListener("click", () => {
+      const scoreA = document.getElementById("newScoreA").value;
+      const scoreB = document.getElementById("newScoreB").value;
+      const date = document.getElementById("newMatchDate").value || new Date().toISOString().split("T")[0];
+      const venue = document.getElementById("newMatchVenue").value || "Terrain Lycée";
+
+      state.matches.unshift({ id: Date.now(), scoreA: Number(scoreA), scoreB: Number(scoreB), date, venue });
+      saveState();
+      renderAll();
+      alert("Match ajouté !");
+    });
+
+    document.getElementById("addPlayerBtn").addEventListener("click", () => {
+      const name = document.getElementById("newPlayerName").value.trim();
+      if (!name) return;
+      const team = document.getElementById("newPlayerTeam").value;
+      const pos = document.getElementById("newPlayerPos").value;
+      const goals = Number(document.getElementById("newPlayerGoals").value) || 0;
+
+      state.players.push({ id: Date.now(), name, team, pos, goals });
+      document.getElementById("newPlayerName").value = "";
+      saveState();
+      renderAll();
+      alert("Joueur ajouté !");
+    });
+
+    renderAll();
+  </script>
 </body>
 </html>
