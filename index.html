@@ -17,7 +17,6 @@
       --accent-soft: rgba(34, 229, 89, 0.14);
       --text-main: #f3f7f9;
       --text-muted: #93a8b3;
-      --danger: #ef4444;
     }
 
     * {
@@ -328,6 +327,119 @@
       display: block;
     }
 
+    /* Tactics Pitch (Khota dial la3ib) */
+    .tactics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .pitch-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pitch {
+      position: relative;
+      width: 100%;
+      height: 430px;
+      border-radius: 18px;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          #0e4b28 0px,
+          #0e4b28 43px,
+          #125930 43px,
+          #125930 86px
+        );
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      overflow: hidden;
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Pitch Lines */
+    .pitch::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .pitch::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 84px;
+      height: 84px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .penalty-top, .penalty-bottom {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 52%;
+      height: 58px;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .penalty-top { top: 0; border-top: none; }
+    .penalty-bottom { bottom: 0; border-bottom: none; }
+
+    .pitch-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+      transition: all 0.35s ease;
+    }
+
+    .node-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.78rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    }
+
+    .node-a {
+      background: var(--accent);
+      color: #031508;
+      border: 2px solid #ffffff;
+    }
+
+    .node-b {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 2px solid #38bdf8;
+    }
+
+    .node-name {
+      margin-top: 4px;
+      background: rgba(6, 16, 21, 0.86);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
     /* Players Grid */
     .teams-grid {
       display: grid;
@@ -431,7 +543,7 @@
       border: 1px solid var(--card-border);
       border-radius: 20px;
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       padding: 24px;
       max-height: 90vh;
       overflow-y: auto;
@@ -472,7 +584,7 @@
     }
 
     @media (max-width: 860px) {
-      .hero-grid, .teams-grid {
+      .hero-grid, .teams-grid, .tactics-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -492,7 +604,7 @@
         <div class="brand-logo">⚽</div>
         <div class="brand-text">
           <h1>Madrasati Football</h1>
-          <p data-i18n="subtitle">Résultats • Joueurs • Statistiques</p>
+          <p data-i18n="subtitle">Résultats • Joueurs • Tactique</p>
         </div>
       </div>
 
@@ -508,13 +620,11 @@
         <span class="tag" data-i18n="seasonTag">SAISON SCOLAIRE • FOOTBALL</span>
         <h2 class="hero-title" data-i18n="heroTitle">Le football, l'esprit d'équipe.</h2>
         <p class="hero-desc" data-i18n="heroDesc">
-          Suivez les résultats, les performances des joueurs et le classement de Madrasati Football au même endroit.
+          Suivez les résultats, les compositions tactiques et le classement de Madrasati Football au même endroit.
         </p>
         <span class="pill" data-i18n="ongoingSeason">Saison en cours</span>
 
-        <div class="match-showcase" id="latestMatchCard">
-          <!-- Rendered by JS -->
-        </div>
+        <div class="match-showcase" id="latestMatchCard"></div>
       </div>
 
       <div class="card">
@@ -546,13 +656,59 @@
 
     <!-- Navigation Tabs -->
     <div class="tabs">
-      <button class="tab-btn active" data-tab="playersTab" data-i18n="tabPlayers">Les joueurs</button>
+      <button class="tab-btn active" data-tab="tacticsTab" data-i18n="tabTactics">Tactique & Composition</button>
+      <button class="tab-btn" data-tab="playersTab" data-i18n="tabPlayers">Les joueurs</button>
       <button class="tab-btn" data-tab="matchesTab" data-i18n="tabMatches">Historique des matchs</button>
       <button class="tab-btn" data-tab="standingsTab" data-i18n="tabStandings">Classement</button>
     </div>
 
-    <!-- Tab 1: Players -->
-    <section id="playersTab" class="tab-content active">
+    <!-- Tab 1: Tactics / Khota dial la3ib -->
+    <section id="tacticsTab" class="tab-content active">
+      <div class="tactics-grid">
+        <!-- Team A Pitch -->
+        <div class="card">
+          <div class="pitch-header">
+            <div>
+              <h3>Équipe A</h3>
+              <span style="font-size:0.8rem; color:var(--text-muted);" data-i18n="formationLabel">Schéma tactique</span>
+            </div>
+            <select id="formationSelectA" style="width:auto; padding:6px 12px; font-weight:700;">
+              <option value="1-2-1">1 - 2 - 1 (Losange)</option>
+              <option value="2-2">2 - 2 (Carré)</option>
+              <option value="2-1-1">2 - 1 - 1 (Défensif)</option>
+              <option value="1-1-2">1 - 1 - 2 (Offensif)</option>
+            </select>
+          </div>
+          <div class="pitch" id="pitchA">
+            <div class="penalty-top"></div>
+            <div class="penalty-bottom"></div>
+          </div>
+        </div>
+
+        <!-- Team B Pitch -->
+        <div class="card">
+          <div class="pitch-header">
+            <div>
+              <h3>Équipe B</h3>
+              <span style="font-size:0.8rem; color:var(--text-muted);" data-i18n="formationLabel">Schéma tactique</span>
+            </div>
+            <select id="formationSelectB" style="width:auto; padding:6px 12px; font-weight:700;">
+              <option value="1-2-1">1 - 2 - 1 (Losange)</option>
+              <option value="2-2">2 - 2 (Carré)</option>
+              <option value="2-1-1">2 - 1 - 1 (Défensif)</option>
+              <option value="1-1-2">1 - 1 - 2 (Offensif)</option>
+            </select>
+          </div>
+          <div class="pitch" id="pitchB">
+            <div class="penalty-top"></div>
+            <div class="penalty-bottom"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Players -->
+    <section id="playersTab" class="tab-content">
       <div class="teams-grid">
         <div class="card">
           <div class="team-header">
@@ -572,7 +728,7 @@
       </div>
     </section>
 
-    <!-- Tab 2: Match History -->
+    <!-- Tab 3: Match History -->
     <section id="matchesTab" class="tab-content">
       <div class="card">
         <div class="section-label" data-i18n="recentResults">DERNIERS RÉSULTATS</div>
@@ -580,7 +736,7 @@
       </div>
     </section>
 
-    <!-- Tab 3: Standings -->
+    <!-- Tab 4: Standings -->
     <section id="standingsTab" class="tab-content">
       <div class="card" style="overflow-x:auto;">
         <div class="section-label" data-i18n="standingsTitle">CLASSEMENT DES ÉQUIPES</div>
@@ -623,6 +779,19 @@
 
       <!-- Admin Controls -->
       <div id="adminDashboardView" style="display:none;">
+        <h4 style="margin-bottom:10px; color:var(--accent);" data-i18n="editLineupTitle">⚽ Modifier la composition (5 joueurs)</h4>
+        <div class="form-group">
+          <label>Choisir l'équipe</label>
+          <select id="lineupTeamSelect">
+            <option value="A">Équipe A</option>
+            <option value="B">Équipe B</option>
+          </select>
+        </div>
+        <div id="lineupInputsContainer"></div>
+        <button class="btn-primary" style="width:100%; margin-bottom:20px;" id="saveLineupBtn" data-i18n="saveLineupBtn">Enregistrer la composition</button>
+
+        <hr style="border-color:var(--card-border); margin-bottom:16px;" />
+
         <h4 style="margin-bottom:10px; color:var(--accent);" data-i18n="addMatchTitle">+ Ajouter un match</h4>
         <div class="form-row">
           <div class="form-group">
@@ -641,7 +810,7 @@
           </div>
           <div class="form-group">
             <label>Terrain</label>
-            <input type="text" id="newMatchVenue" value="Terrain Principal" />
+            <input type="text" id="newMatchVenue" value="Terrain Lycée" />
           </div>
         </div>
         <button class="btn-primary" style="width:100%; margin-bottom:20px;" id="addMatchBtn" data-i18n="saveMatchBtn">Enregistrer le match</button>
@@ -681,6 +850,37 @@
   </div>
 
   <script>
+    const formationsMap = {
+      "1-2-1": [
+        { role: "GB", x: 50, y: 88 },
+        { role: "DEF", x: 50, y: 67 },
+        { role: "MIL G", x: 24, y: 45 },
+        { role: "MIL D", x: 76, y: 45 },
+        { role: "ATT", x: 50, y: 20 }
+      ],
+      "2-2": [
+        { role: "GB", x: 50, y: 88 },
+        { role: "DEF G", x: 30, y: 64 },
+        { role: "DEF D", x: 70, y: 64 },
+        { role: "ATT G", x: 30, y: 28 },
+        { role: "ATT D", x: 70, y: 28 }
+      ],
+      "2-1-1": [
+        { role: "GB", x: 50, y: 88 },
+        { role: "DEF G", x: 28, y: 67 },
+        { role: "DEF D", x: 72, y: 67 },
+        { role: "MIL", x: 50, y: 44 },
+        { role: "ATT", x: 50, y: 20 }
+      ],
+      "1-1-2": [
+        { role: "GB", x: 50, y: 88 },
+        { role: "DEF", x: 50, y: 68 },
+        { role: "MIL", x: 50, y: 46 },
+        { role: "ATT G", x: 28, y: 22 },
+        { role: "ATT D", x: 72, y: 22 }
+      ]
+    };
+
     const defaultData = {
       matches: [
         { id: 1, scoreA: 2, scoreB: 1, date: "2026-11-19", venue: "Terrain Lycée" },
@@ -699,22 +899,28 @@
         { id: 8, name: "Zakaria", team: "B", pos: "ATT", goals: 2 },
         { id: 9, name: "Walid", team: "B", pos: "DEF", goals: 1 },
         { id: 10, name: "Oussama", team: "B", pos: "GB", goals: 0 }
-      ]
+      ],
+      tactics: {
+        A: { formation: "1-2-1", lineup: ["Hamza", "Yassine", "Larabase", "Mehdi", "Farouk"] },
+        B: { formation: "1-2-1", lineup: ["Oussama", "Walid", "Moussaab", "Zakaria", "Anas"] }
+      }
     };
 
     const translations = {
       fr: {
-        subtitle: "Résultats • Joueurs • Statistiques",
+        subtitle: "Résultats • Joueurs • Tactique",
         adminBtn: "Espace admin",
         seasonTag: "SAISON SCOLAIRE • FOOTBALL",
         heroTitle: "Le football, l'esprit d'équipe.",
-        heroDesc: "Suivez les résultats, les performances des joueurs et le classement de Madrasati Football au même endroit.",
+        heroDesc: "Suivez les résultats, les compositions tactiques et le classement de Madrasati Football au même endroit.",
         ongoingSeason: "Saison en cours",
         overviewTitle: "APERÇU DU CHAMPIONNAT",
         matchesPlayed: "Matchs joués",
         totalGoals: "Buts",
         totalPlayers: "Joueurs",
         topScorerLabel: "MEILLEUR BUTEUR",
+        tabTactics: "Tactique & Composition",
+        formationLabel: "Schéma tactique",
         tabPlayers: "Les joueurs",
         tabMatches: "Historique des matchs",
         tabStandings: "Classement",
@@ -724,23 +930,27 @@
         adminTitle: "Espace Admin",
         passLabel: "Mot de passe (défaut: admin123)",
         loginBtn: "Connexion",
+        editLineupTitle: "⚽ Modifier la composition (5 joueurs)",
+        saveLineupBtn: "Enregistrer la composition",
         addMatchTitle: "+ Ajouter un match",
         saveMatchBtn: "Enregistrer le match",
         addPlayerTitle: "+ Ajouter un joueur",
         savePlayerBtn: "Ajouter le joueur"
       },
       ar: {
-        subtitle: "النتائج • اللاعبون • الإحصائيات",
+        subtitle: "النتائج • اللاعبون • خطة اللعب",
         adminBtn: "فضاء الإدارة",
         seasonTag: "الموسم الدراسي • كرة القدم",
         heroTitle: "كرة القدم، روح الفريق الواحد.",
-        heroDesc: "تابع نتائج المباريات، أداء اللاعبين، وترتيب فرق مدرستي لكرة القدم في مكان واحد.",
+        heroDesc: "تابع نتائج المباريات، خطة اللعب والتشكيلة، وترتيب فرق مدرستي لكرة القدم في مكان واحد.",
         ongoingSeason: "الموسم الجاري",
         overviewTitle: "نظرة عامة على البطولة",
         matchesPlayed: "مباريات ملعوبة",
         totalGoals: "الأهداف",
         totalPlayers: "اللاعبون",
         topScorerLabel: "هداف البطولة",
+        tabTactics: "خطة اللعب والتشكيلة",
+        formationLabel: "التكتيك",
         tabPlayers: "اللاعبون",
         tabMatches: "سجل المباريات",
         tabStandings: "الترتيب",
@@ -750,6 +960,8 @@
         adminTitle: "فضاء الإدارة",
         passLabel: "كلمة المرور (الافتراضية: admin123)",
         loginBtn: "دخول",
+        editLineupTitle: "⚽ تعديل تشكيلة الفريق (5 لاعبين)",
+        saveLineupBtn: "حفظ التشكيلة",
         addMatchTitle: "+ إضافة مباراة",
         saveMatchBtn: "حفظ المباراة",
         addPlayerTitle: "+ إضافة لاعب",
@@ -758,13 +970,52 @@
     };
 
     let currentLang = "fr";
-    let state = JSON.parse(localStorage.getItem("madrasatiData")) || defaultData;
+    let state = JSON.parse(localStorage.getItem("madrasatiDataV2")) || defaultData;
 
     function saveState() {
-      localStorage.setItem("madrasatiData", JSON.stringify(state));
+      localStorage.setItem("madrasatiDataV2", JSON.stringify(state));
+    }
+
+    function renderPitch(teamKey) {
+      const pitchEl = document.getElementById(`pitch${teamKey}`);
+      const selectEl = document.getElementById(`formationSelect${teamKey}`);
+      const teamTactic = state.tactics[teamKey];
+      selectEl.value = teamTactic.formation;
+
+      const coords = formationsMap[teamTactic.formation] || formationsMap["1-2-1"];
+      const nodesHtml = coords.map((pos, idx) => `
+        <div class="pitch-node" style="left:${pos.x}%; top:${pos.y}%;">
+          <div class="node-circle ${teamKey === 'A' ? 'node-a' : 'node-b'}">${pos.role}</div>
+          <div class="node-name">${teamTactic.lineup[idx] || 'Joueur'}</div>
+        </div>
+      `).join("");
+
+      pitchEl.innerHTML = `
+        <div class="penalty-top"></div>
+        <div class="penalty-bottom"></div>
+        ${nodesHtml}
+      `;
+    }
+
+    function renderLineupEditor() {
+      const teamKey = document.getElementById("lineupTeamSelect").value;
+      const lineup = state.tactics[teamKey].lineup;
+      const formation = state.tactics[teamKey].formation;
+      const coords = formationsMap[formation];
+
+      document.getElementById("lineupInputsContainer").innerHTML = coords.map((pos, idx) => `
+        <div class="form-group">
+          <label>Poste ${idx + 1} (${pos.role})</label>
+          <input type="text" class="lineup-player-input" data-idx="${idx}" value="${lineup[idx] || ''}" />
+        </div>
+      `).join("");
     }
 
     function renderAll() {
+      // Tactics
+      renderPitch("A");
+      renderPitch("B");
+
       // Stats
       const totalMatches = state.matches.length;
       const totalGoals = state.matches.reduce((sum, m) => sum + Number(m.scoreA) + Number(m.scoreB), 0);
@@ -840,7 +1091,7 @@
         </div>
       `).join("");
 
-      // Standings Calculation
+      // Standings
       const stats = {
         A: { name: "Équipe A", mj: 0, g: 0, n: 0, p: 0, bp: 0, bc: 0, pts: 0 },
         B: { name: "Équipe B", mj: 0, g: 0, n: 0, p: 0, bp: 0, bc: 0, pts: 0 }
@@ -872,6 +1123,19 @@
       `).join("");
     }
 
+    // Formation Selectors
+    document.getElementById("formationSelectA").addEventListener("change", (e) => {
+      state.tactics.A.formation = e.target.value;
+      saveState();
+      renderPitch("A");
+    });
+
+    document.getElementById("formationSelectB").addEventListener("change", (e) => {
+      state.tactics.B.formation = e.target.value;
+      saveState();
+      renderPitch("B");
+    });
+
     // Language Switcher
     document.getElementById("langToggle").addEventListener("click", () => {
       currentLang = currentLang === "fr" ? "ar" : "fr";
@@ -899,17 +1163,31 @@
 
     // Admin Modal
     const adminModal = document.getElementById("adminModal");
-    document.getElementById("openAdminBtn").addEventListener("click", () => adminModal.classList.add("open"));
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
+      adminModal.classList.add("open");
+      renderLineupEditor();
+    });
     document.getElementById("closeAdminBtn").addEventListener("click", () => adminModal.classList.remove("open"));
+    document.getElementById("lineupTeamSelect").addEventListener("change", renderLineupEditor);
 
     document.getElementById("loginSubmitBtn").addEventListener("click", () => {
       const pass = document.getElementById("adminPassInput").value;
       if (pass === "admin123") {
         document.getElementById("adminLoginView").style.display = "none";
         document.getElementById("adminDashboardView").style.display = "block";
+        renderLineupEditor();
       } else {
         alert("Mot de passe incorrect !");
       }
+    });
+
+    document.getElementById("saveLineupBtn").addEventListener("click", () => {
+      const teamKey = document.getElementById("lineupTeamSelect").value;
+      const inputs = document.querySelectorAll(".lineup-player-input");
+      state.tactics[teamKey].lineup = Array.from(inputs).map(inp => inp.value.trim() || "Joueur");
+      saveState();
+      renderPitch(teamKey);
+      alert("Composition mise à jour !");
     });
 
     document.getElementById("addMatchBtn").addEventListener("click", () => {
